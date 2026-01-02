@@ -1,0 +1,21 @@
+
+Encoder:
+
+import time
+import random
+
+t = time.time()
+seed = int(t)
+print(seed)
+random.seed(seed)
+FLAG = "REDACTED"
+
+keystream = bytearray(int(random.random() * 256) for _ in range(len(FLAG)))
+
+cipher = bytes([f ^ k for f, k in zip(FLAG.encode(), keystream)])
+
+print(cipher.hex())
+----------------------------------------------------------------------------
+cipher text:
+
+f60d1ef6307bc56ed4f3f8fe41ea97ccd2bf71addddfcd874be7083b601303b923ebba81ca
